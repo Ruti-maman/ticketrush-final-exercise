@@ -1,16 +1,34 @@
-// מחירון TicketRush
-const TICKET_PRICE = 350; // ₪ לכרטיס
-const SERVICE_FEE = 12;   // ₪ עמלת שירות לכל כרטיס
-const MAX_TICKETS = 8;    // מקסימום כרטיסים להזמנה
+const TICKET_PRICE = 350;
+const SERVICE_FEE = 12;
+const MAX_TICKETS = 8;
+const STUDENT_DISCOUNT = 0.15;
 
-function maxTickets() {
-  return MAX_TICKETS;
+function maxTickets(isMember = false) {
+    return isMember ? 6 : MAX_TICKETS;
 }
+function calcTotal(qty, isMember = false, isStudent = false) {
+    if (qty < 1 || qty > maxTickets(isMember)) {
+        return null;
+    }
 
-function calcTotal(qty) {
-  return qty * (TICKET_PRICE + SERVICE_FEE);
+    let price = TICKET_PRICE;
+
+    if (isMember) {
+        price *= 0.8;
+    } else if (isStudent) {
+        price *= (1 - STUDENT_DISCOUNT);
+    }
+
+    return qty * (price + SERVICE_FEE);
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { TICKET_PRICE, SERVICE_FEE, MAX_TICKETS, maxTickets, calcTotal };
+    module.exports = {
+        TICKET_PRICE,
+        SERVICE_FEE,
+        MAX_TICKETS,
+        STUDENT_DISCOUNT,
+        maxTickets,
+        calcTotal
+    };
 }
